@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DarkCom CTF Login</title>
+<style>
+    body {
+        background-color: #0a0a0a;
+        color: #ff2e2e;
+        font-family: Consolas, monospace;
+        text-align: center;
+        padding-top: 50px;
+    }
+    .container {
+        width: 380px;
+        margin: auto;
+        padding: 25px;
+        border: 1px solid #ff2e2e;
+        background: rgba(20, 0, 0, 0.8);
+        border-radius: 10px;
+        box-shadow: 0 0 12px red;
+    }
+    input[type="text"], input[type="password"] {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        background: black;
+        border: 1px solid #ff2e2e;
+        color: red;
+    }
+    button {
+        width: 95%;
+        padding: 10px;
+        background: #ff2e2e;
+        border: none;
+        color: black;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    .fake-buttons button {
+        background: #220000;
+        color: #ff2e2e;
+        border: 1px solid #550000;
+        cursor: not-allowed;
+    }
+    .story {
+        margin-top: 25px;
+        padding: 15px;
+        background: #150000;
+        border: 1px solid #550000;
+        color: #ff4444;
+    }
+</style>
+</head>
+
+<!-- HIDDEN MESSAGES BELOW (as requested) -->
+<!-- hacker's message (base64): SSBoYWNrZWQgaW50byB5b3VyIHN5c3RlbSEgSmFudWFyeSAxMiwgMjAyNg== -->
+<!-- rot13 communication channel: HTkyLKAyVUImMFO0nTymVTSmVUEbMFOjLKAmq29lMQbtMzSeMKOup3A3o3WxZGVmVUyiqFOhMJIxVUEiVUOurFO0nTHtpzShp29gVPD0ZQNfZQNjVN== -->
+
+<body>
+
+<div class="container">
+    <h1>DarkCom Access Terminal</h1>
+
+    <form>
+        <input type="text" placeholder="Username" id="user"><br>
+        <input type="password" placeholder="Password" id="pass"><br>
+        <button type="button" onclick="attemptLogin()">LOGIN</button>
+    </form>
+
+    <div class="fake-buttons">
+        <button>Shutdown Reactor</button>
+        <button>Disable Cooling System</button>
+        <button>Encrypt All Servers</button>
+    </div>
+
+    <div class="story">
+        <p><b>DarkCom Incident Report:</b><br>
+        After the DarkCom breach, investigators found the attacker left a hidden Base64 message inside the system code.  
+        Your mission: access this terminal and uncover how the attacker communicated through encoded channels.</p>
+    </div>
+
+</div>
+
+<script>
+function attemptLogin() {
+    let u = document.getElementById("user").value;
+    let p = document.getElementById("pass").value;
+
+    if (u === "admin" && p === "Welcome1!") {
+        alert("ACCESS GRANTED — SYSTEM UNLOCKED");
+        window.location.reload();
+    } else {
+        alert("ACCESS DENIED — TRY AGAIN");
+        window.location.reload();
+    }
+}
+</script>
+
+</body>
+</html>
